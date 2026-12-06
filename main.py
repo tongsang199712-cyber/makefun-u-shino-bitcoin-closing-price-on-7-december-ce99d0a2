@@ -12,12 +12,16 @@ import os
 ENTRY = "$44,120. Bitcoin closes above its weekend base as short covering meets thin Monday liquidity after two holds of the same support shelf."
 
 
+def validate_entry(text: str, max_chars: int) -> str:
+    cleaned = text.strip()
+    assert cleaned == text, "entry must have no leading or trailing whitespace"
+    assert 1 <= len(cleaned) <= max_chars, f"length {len(cleaned)} outside 1-{max_chars}"
+    return cleaned
+
+
 def main() -> None:
     # Entry point: validate the text, then write it out unchanged.
-    text = ENTRY.strip()
-    # Sanity gate: the text must be 1-240 characters, not just whitespace.
-    assert 1 <= len(text) <= 240, f"length {len(text)} outside 1-240"
-    assert text == ENTRY, "text must be written exactly as drafted"
+    text = validate_entry(ENTRY, 240)
     os.makedirs("/output", exist_ok=True)
     # No trailing newline: keeps the file at its smallest byte size
     # (the tie-break favours fewer bytes) and exactly the drafted text.
